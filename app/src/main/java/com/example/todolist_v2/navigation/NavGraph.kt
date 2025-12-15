@@ -15,23 +15,19 @@ import com.example.todolist_v2.viewmodel.TaskViewModel
 
 @Composable
 fun NavGraph(
-    modifier: Modifier = Modifier,
-    navController: NavHostController = rememberNavController(),
-    taskViewModel: TaskViewModel = viewModel()
+    navController: NavHostController,
+    taskViewModel: TaskViewModel
 ) {
     NavHost(
         navController = navController,
-        startDestination = Routes.TASK_LIST,
-        modifier = modifier
+        startDestination = Routes.TASK_LIST
     ) {
 
         composable(Routes.TASK_LIST) {
             TaskListScreen(
                 tasks = taskViewModel.tasks,
-                onAddClick = {
-                    navController.navigate(Routes.ADD_TASK)
-                },
-                onTaskChecked = { task: Task ->
+                onAddClick = { navController.navigate(Routes.ADD_TASK) },
+                onTaskChecked = { task ->
                     taskViewModel.markCompleted(task)
                 }
             )

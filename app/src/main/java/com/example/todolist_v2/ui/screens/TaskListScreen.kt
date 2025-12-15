@@ -1,6 +1,8 @@
 package com.example.todolist_v2.ui.screens
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.*
@@ -20,9 +22,7 @@ fun TaskListScreen(
 ) {
     Scaffold(
         floatingActionButton = {
-            FloatingActionButton(
-                onClick = onAddClick
-            ) {
+            FloatingActionButton(onClick = onAddClick) {
                 Icon(Icons.Default.Add, contentDescription = "Add Task")
             }
         }
@@ -52,18 +52,60 @@ fun TaskListScreen(
                 textAlign = TextAlign.Center
             )
 
-            // 📌 Flexible space
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = "No pending tasks. Enjoy!",
-                    fontSize = 16.sp,
-                    textAlign = TextAlign.Center
-                )
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // ✅ CONDITIONAL CONTENT
+            if (tasks.isEmpty()) {
+
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = "No pending tasks. Enjoy!",
+                        fontSize = 16.sp,
+                        textAlign = TextAlign.Center
+                    )
+                }
+
+            } else {
+
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    items(tasks) { task ->
+                        Card(
+                            modifier = Modifier.fillMaxWidth(),
+                            elevation = CardDefaults.cardElevation(4.dp)
+                        ) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(16.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+
+                                Column(
+                                    modifier = Modifier.weight(1f)
+                                ) {
+                                    Text(task.title, fontSize = 18.sp)
+                                    Text(task.category, fontSize = 12.sp)
+                                    Text(task.description, fontSize = 14.sp)
+                                }
+
+                                Checkbox(
+                                    checked = false,
+                                    onCheckedChange = {
+                                        onTaskChecked(task)
+                                    }
+                                )
+                            }
+                        }
+                    }
+                }
             }
         }
     }
