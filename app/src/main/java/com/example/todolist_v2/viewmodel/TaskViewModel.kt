@@ -10,11 +10,8 @@ class TaskViewModel : ViewModel() {
     private val _tasks = mutableStateListOf<Task>()
     val tasks: List<Task> = _tasks
 
-    fun addTask(
-        title: String,
-        category: String,
-        description: String
-    ) {
+    // Add a task
+    fun addTask(title: String, category: String, description: String) {
         _tasks.add(
             Task(
                 title = title,
@@ -24,11 +21,21 @@ class TaskViewModel : ViewModel() {
         )
     }
 
+    // Remove a task
     fun removeTask(task: Task) {
         _tasks.remove(task)
     }
 
+    // Mark task completed (removes from list for now)
     fun markCompleted(task: Task) {
         _tasks.remove(task)
+    }
+
+    // ✅ Helper for persistence
+    fun getTasksForSaving(): List<Task> = _tasks.toList() // plain list
+
+    fun loadTasksFromStorage(savedTasks: List<Task>) {
+        _tasks.clear()
+        _tasks.addAll(savedTasks)
     }
 }

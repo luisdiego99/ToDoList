@@ -35,7 +35,7 @@ fun TaskListScreen(
                 .padding(24.dp)
         ) {
 
-            // 🔒 Fixed header
+            // 🔒 FIXED HEADER
             Text(
                 text = "TO DO LIST",
                 fontSize = 26.sp,
@@ -52,15 +52,13 @@ fun TaskListScreen(
                 textAlign = TextAlign.Center
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(24.dp))
 
-            // ✅ CONDITIONAL CONTENT
+            // 🔁 CONTENT
             if (tasks.isEmpty()) {
-
                 Box(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(1f),
+                        .fillMaxSize(),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
@@ -69,41 +67,16 @@ fun TaskListScreen(
                         textAlign = TextAlign.Center
                     )
                 }
-
             } else {
-
                 LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    modifier = Modifier.fillMaxSize()
                 ) {
                     items(tasks) { task ->
-                        Card(
-                            modifier = Modifier.fillMaxWidth(),
-                            elevation = CardDefaults.cardElevation(4.dp)
-                        ) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(16.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-
-                                Column(
-                                    modifier = Modifier.weight(1f)
-                                ) {
-                                    Text(task.title, fontSize = 18.sp)
-                                    Text(task.category, fontSize = 12.sp)
-                                    Text(task.description, fontSize = 14.sp)
-                                }
-
-                                Checkbox(
-                                    checked = false,
-                                    onCheckedChange = {
-                                        onTaskChecked(task)
-                                    }
-                                )
-                            }
-                        }
+                        TaskCard(
+                            task = task,
+                            onChecked = { onTaskChecked(task) }
+                        )
                     }
                 }
             }

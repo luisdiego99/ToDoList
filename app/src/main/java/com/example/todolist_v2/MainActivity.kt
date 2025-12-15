@@ -7,6 +7,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.rememberNavController
 import com.example.todolist_v2.navigation.NavGraph
 import com.example.todolist_v2.viewmodel.TaskViewModel
+import androidx.lifecycle.ViewModelProvider
+
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -14,7 +16,9 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val navController = rememberNavController()
-            val taskViewModel: TaskViewModel = viewModel()
+            val taskViewModel: TaskViewModel =
+                viewModel(factory = ViewModelProvider.AndroidViewModelFactory(application))
+
 
             NavGraph(
                 navController = navController,
